@@ -1,0 +1,347 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            font-family: math;
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .image-container img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            font-style: normal;
+            margin: 5px;
+            text-align: center;
+        }
+
+        .navigation-boxes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-box {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .feedback-box {
+            background-color: #f8f2f2;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .feedback-box h2 {
+            color: #6484d0;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+    margin-top: 1%;
+    width: 98.5%;
+    height: 100px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+        }
+
+        .submit-btn {
+            background-color: #6484d0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 3%;
+
+        }
+
+        .submit-btn:hover {
+            background-color: #4a6bb7;
+        }
+
+        .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background-color: #f8f2f2;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-family: math;
+        }
+
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        .footer p {
+            margin: 10px 10px;
+    color: #333;
+    text-wrap: nowrap;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+
+        .material-icons {
+            font-size: 36px;
+            vertical-align: middle;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .image-container {
+                padding: 15px;
+            }
+
+            h1, h2 {
+                font-size: 22px;
+            }
+
+            textarea {
+                height: 80px;
+                padding: 8px;
+            }
+
+            .submit-btn {
+                font-size: medium;
+                padding: 8px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1, h2 {
+                font-size: 18px;
+            }
+
+            .submit-btn {
+                font-size: small;
+                padding: 6px 12px;
+            }
+        }
+        #Doctor_name{
+            padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    width: 98%;
+    font-family: math;
+}
+
+        .star-rating {
+    margin-top: 10px;
+}
+
+.star {
+    font-size: 30px;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.star.selected,
+.star:hover,
+.star:hover ~ .star {
+    color: #f39c12;
+}
+.notification{
+    background-color: #d4edda;
+    color: #155724;
+    margin: 20px 0;
+    padding: 10px;
+}
+    </style>
+</head>
+
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'dochome' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'viewreport' %}">View Reports</a></div>
+     
+            <div class="nav-box"><a href="{% url 'diet' %}">Diet</a></div>
+            <div class="nav-box"><a href="{% url 'feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'complaint' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'editprofile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+        
+        <!-- <div class="feedback-box">
+            <h2>Feedback</h2>
+            <form action="/submit_feedback" method="post">
+                <textarea name="feedback" placeholder="Enter your feedback"></textarea>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div> -->
+        <div class="feedback-box">
+            <h2>Feedback</h2>
+            {% if messages %}
+            <div id="notificationContainer">
+                {% for message in messages %}
+                    <div class="notification {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+            <!-- <div id="messageContainer" class="message-container"></div> -->
+            <form id="FeedbackForm" method="post">
+                {% csrf_token %}
+                <div class="input-container">
+                    <input id="Doctor_name" type="text" name="name" placeholder="Name" value="{{ form.name.value|default_if_none:'' }}" readonly>
+                </div>
+                <div class="input-container textarea-container">
+                    <textarea name="message" rows="4" placeholder="Message" required>{{ form.message.value|default_if_none:'' }}</textarea>
+                    {% if form.message.errors %}
+                        <div class="errors">{{ form.message.errors }}</div>
+                    {% endif %}
+                </div>
+
+                
+                <!-- Star rating input -->
+                <div class="star-rating">
+                    <h3>Rate Us:</h3>
+                    {% for star in "12345" %}
+                        <i class="fas fa-star star" data-value="{{ star }}"></i>
+                    {% endfor %}
+                    <input type="hidden" name="rating" id="rating" required>
+                </div>
+            
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+            <div id="messageContainer" class="message-container"></div>
+        </div>
+       
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'dochome' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'viewreport' %}">View Reports</a></div>
+            
+                <div class="nav-box"><a href="{% url 'diet' %}">Diet</a></div>
+                <div class="nav-box"><a href="{% url 'feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'complaint' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'editprofile' %}">Edit Profile</a></div>
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+    <script>
+                document.addEventListener('DOMContentLoaded', function () {
+            const notificationContainer = document.getElementById('notificationContainer');
+            
+            function showNotifications() {
+                const notifications = document.querySelectorAll('.notification');
+                notifications.forEach(notification => {
+                    notification.classList.add('show');
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                        notification.remove();
+                    }, 3000);
+                });
+            }
+
+            showNotifications();
+        });
+document.addEventListener("DOMContentLoaded", function() {
+    const ratingStars = document.querySelectorAll('.star');
+    const ratingInput = document.getElementById("rating");
+
+    ratingStars.forEach(star => {
+        star.addEventListener("click", function() {
+            const value = this.getAttribute("data-value");
+            ratingInput.value = value;  // Set the hidden input value
+
+            // Highlight selected stars
+            ratingStars.forEach(s => {
+                if (s.getAttribute("data-value") <= value) {
+                    s.classList.add("selected");
+                } else {
+                    s.classList.remove("selected");
+                }
+            });
+        });
+    });
+});
+
+ </script>
+</body>
+</html>

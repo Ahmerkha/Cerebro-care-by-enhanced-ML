@@ -1,0 +1,387 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Patient Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+
+        .container {
+            font-family: math;
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .navigation-boxes {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-box {
+            background-color: #f8f2f2;
+            padding: 7px;
+            margin: 0 5px;
+            border-radius: 5px;
+        }
+
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .form-section {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f8f2f2;
+        }
+
+        .form-section h2 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            flex: 1 0 150px;
+            font-size: 16px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            flex: 2 0 200px;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+ 
+        .submit-btn {
+            background-color: #6484d0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+        }
+
+        .submit-btn:hover {
+            background-color: #4a6bb7;
+        }
+                        
+        .Footerbottom {
+            flex-wrap: wrap;
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer {
+            background-color: #f8f2f2;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-family: math;
+        }
+
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        .footer p {
+            margin: 10px 221;
+            color: #333;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+
+        .material-icons {
+            font-size: 36px;
+            vertical-align: middle;
+        }
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .message-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .message-error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 18px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .nav-box {
+                margin: 10px;
+                padding: 8px;
+            }
+        }
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0, 0, 0, 0.7); /* Black w/ opacity */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+        }
+
+        .modal-content {
+            background-color: #f8f2f2; /* White background */
+            margin: 15% auto; /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; /* Could be more or less, depending on screen size */
+            border-radius: 10px;
+            position: relative; /* Position for the close button */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer; /* Change cursor to pointer */
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+    
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'dochome' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'viewreport' %}">View Reports</a></div>
+            
+            <div class="nav-box"><a href="{% url 'diet' %}">Diet</a></div>
+            <div class="nav-box"><a href="{% url 'feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'complaint' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'editprofile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+    
+        <h1>Submit Patient Report</h1>
+        {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags %}message-{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+        <!-- Form for submitting patient report -->
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-section" id="patient-info">
+                <h2>Patient Information</h2>
+                
+                <div class="form-group">
+                    <label for="first_name">First Name:</label>
+                    <input type="text" id="first_name" name="first_name" value="{{ initial_data.first_name }}" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" value="{{ initial_data.email }}" required>
+                </div>
+        
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age" value="{{ initial_data.age }}" readonly>
+                </div>
+        
+                <div class="form-group">
+                    <label for="gender">Gender:</label>
+                    <input type="text" id="gender" name="gender" value="{{ initial_data.gender }}" readonly>
+                </div>
+        
+                <div class="form-group">
+                    <label for="phone_number">Contact:</label>
+                    <input type="number" id="phone_number" name="phone_number" value="{{ initial_data.phone_number }}" readonly>
+                </div>
+        
+                <div class="form-group">
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" name="address" value="{{ initial_data.address }}" readonly>
+                </div>
+            </div>
+              <!-- Physician Information -->
+              <div class="form-section" id="physician-info">
+                
+                <h2>Treating Physician</h2>
+                <div class="form-group">
+                    <label for="physician_first_name">First Name:</label>
+                    <input type="text" id="physician_first_name" name="physician_first_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="physician_last_name">Last Name:</label>
+                    <input type="text" id="physician_last_name" name="physician_last_name" required>
+                </div>
+
+            </div>
+        
+            <!-- Diagnosis Information -->
+            <div class="form-section" id="diagnosis-info">
+                <h2>Diagnosis</h2>
+                <div class="form-group">
+                    <label for="diagnosis_date">Date of Diagnosis:</label>
+                    <input type="date" id="diagnosis_date" name="diagnosis_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="diagnosis_type">Diagnosis/Tumor Type:</label>
+                    <input type="text" id="diagnosis_type" name="diagnosis_type" required>
+                </div>
+                <div class="form-group">
+                    <label for="tumor_class">Tumor Class:</label>
+                    <input type="text" id="tumor_class" name="tumor_class" required>
+                </div>
+            </div>
+        
+            <div class="form-section" id="medication-info" style="display: none;">
+                <h2>Medication</h2>
+                <div class="form-group">
+                    <label for="medication">Medication</label>
+                    <textarea id="medication" name="medication" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="suggestions">Suggestions</label>
+                    <textarea id="suggestions" name="suggestions" rows="4"></textarea>
+                </div>
+            </div>
+            
+            <!-- Button to Toggle Medication and Suggestions Section -->
+            <div class="form-group">
+                <button type="button" class="submit-btn" id="toggle-prescription-btn">Prescription</button>
+            </div>
+            <!-- Other form fields remain here -->
+            <div class="form-group">
+                <button type="submit" class="submit-btn">Submit Report</button>
+            </div>
+        </form>
+        
+    
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'dochome' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'viewreport' %}">View Reports</a></div>
+               
+                <div class="nav-box"><a href="{% url 'diet' %}">Diet</a></div>
+                <div class="nav-box"><a href="{% url 'feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'complaint' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'editprofile' %}">Edit Profile</a></div>
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+    
+</body>
+</html>
+<script>
+    document.getElementById("toggle-prescription-btn").addEventListener("click", function () {
+        const medicationSection = document.getElementById("medication-info");
+        const isVisible = medicationSection.style.display === "block";
+
+        // Toggle the visibility of the medication section
+        medicationSection.style.display = isVisible ? "none" : "block";
+
+        // Change button text based on visibility
+        this.textContent = isVisible ? "Prescription" : "Close Prescription";
+    });
+
+    // Form validation for Prescription fields
+    document.querySelector("form").addEventListener("submit", function (event) {
+        const medicationField = document.getElementById("medication");
+        const suggestionsField = document.getElementById("suggestions");
+        const medicationSection = document.getElementById("medication-info");
+
+        if (medicationSection.style.display === "block") {
+            if (!medicationField.value.trim() || !suggestionsField.value.trim()) {
+                event.preventDefault(); // Prevent form submission
+                alert("Please fill out both the Medication and Suggestions fields before submitting.");
+            }
+        }
+    });
+</script>

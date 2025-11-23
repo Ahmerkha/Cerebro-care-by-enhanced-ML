@@ -1,0 +1,679 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>View Reports</title>
+    <style>body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f2f5;
+    }
+    
+    .container {
+        font-family: math;
+        max-width: 89%;
+        margin: 36px auto;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        overflow-x: auto;
+    }
+    
+    .image-container {
+        background-color: #f8f2f2;
+        text-align: center;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .image-container img {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        border-radius: 10px;
+    }
+    
+    h1 {
+        color: #6484d0;
+        font-size: 28px;
+        text-align: center;
+        margin: 5px;
+    }
+    
+    .navigation-boxes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    
+    .nav-box {
+        background-color: #f8f2f2;
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+    }
+    
+    .nav-box a {
+        text-decoration: none;
+        color: #333;
+    }
+    
+    .contributors-section {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .contributor {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 10px;
+    }
+    
+    .avatar {
+        width: 100px;
+        height: 100px;
+        overflow: hidden;
+        border-radius: 50%;
+    }
+    
+    .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+    
+    .details {
+        text-align: center;
+    }
+    
+    h2 {
+        margin: 5px 0;
+        color: #32c5d2 !important;
+        font-family: Arial, sans-serif;
+    }
+    
+    .dummy-text {
+        text-align: center;
+        overflow: hidden;
+        max-height: 13.5em;
+        width: 97%;
+        background-color: #f8f2f2;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 11px;
+        position: relative;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+        margin-bottom: 21px;
+    }
+    
+    .dummy-text:hover {
+        max-height: 100%;
+    }
+    
+    p {
+        text-align: center;
+    }
+    
+    .tumor-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .tumor-box {
+        width: 30%;
+        background-color: #f8f2f2;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        padding: 10px;
+        position: relative;
+        transition: transform 0.3s ease;
+        cursor: pointer;
+        margin: 10px;
+    }
+    
+    .tumor-box:hover {
+        transform: translateY(-10px);
+    }
+    
+    .tumor-box img {
+        width: 100%;
+        height: 217px;
+        border-radius: 10px;
+    }
+    
+    .tumor-box h3 {
+        color: #6484d0;
+        font-size: 18px;
+        margin: 10px 0;
+    }
+    
+    .tumor-box .brief {
+        display: block;
+    }
+    
+    .tumor-box .detail {
+        display: none;
+        text-align: left;
+        font-size: 14px;
+    }
+    
+    .tumor-box:hover .brief {
+        display: none;
+    }
+    
+    .tumor-box:hover .detail {
+        display: block;
+    }
+    
+    .tumor-box .enlarged {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1000;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        max-width: 90%;
+        max-height: 90%;
+        cursor: zoom-out;
+    }
+    
+    .Footerbottom {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .footer {
+        background-color: #f8f2f2;
+        padding: 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin-top: 30px;
+    }
+    
+    .footer h1 {
+        color: #6484d0;
+        font-size: 24px;
+        margin: 5px;
+    }
+    
+    .footer p {
+        color: #333;
+        margin: 10px;
+    }
+    
+    .social-icons {
+        margin-top: 10px;
+    }
+    
+    .social-icons a {
+        text-decoration: none;
+        color: #333;
+        margin: 0 10px;
+        font-size: 24px;
+        transition: color 0.3s ease;
+    }
+    
+    .social-icons a:hover {
+        color: #6484d0;
+    }
+    
+    .material-icons {
+        font-size: 36px;
+        vertical-align: middle;
+    }
+    
+    /* Form Section */
+    .form-section {
+        margin-bottom: 20px;
+        padding: 10px;
+        border-radius: 5px;
+        background-color: #f8f2f2;
+    }
+    
+    .form-section h2 {
+        color: #333;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+    
+    .form-group {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+    
+    .form-group label {
+        flex: 1 0 150px;
+        font-size: 16px;
+    }
+    
+    .form-group select {
+        flex: 2 0 200px;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    /* Diet Suggestion */
+    .diet-suggestion {
+        background-color: #e8f0fe;
+        padding: 20px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+    }
+    
+    .diet-suggestion h3 {
+        color: #6484d0;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+    
+    .diet-suggestion p {
+        font-size: 16px;
+        margin: 5px 0;
+    }
+    
+    .diet-suggestion ul {
+        margin: 10px 0;
+        padding: 0;
+        list-style-type: none;
+    }
+    
+    .diet-suggestion ul li {
+        background-color: #fff;
+        margin: 5px 0;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    
+    .diet-suggestion ul li span {
+        font-weight: bold;
+    }
+    
+    .submit-btn {
+        background-color: #6484d0;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 18px;
+        text-align: center;
+        margin-top: 20px;
+    }
+    
+    .submit-btn:hover {
+        background-color: #4a6bb7;
+    }
+    
+    /* Slider */
+    .Slider {
+        margin-top: 42px;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        max-width: 100%;
+        overflow: hidden;
+        border-radius: 7px;
+        height: 400px;
+    }
+    
+    .slides {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+    
+    .slid-first {
+        min-width: 100%;
+        box-sizing: border-box;
+        height: 100%;
+    }
+    
+    .slid-first img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    
+    .navigation-manual {
+        position: absolute;
+        width: 100%;
+        bottom: 10px;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .manual-btn {
+        border: 2px solid #fff;
+        height: 12px;
+        width: 12px;
+        border-radius: 50%;
+        background: #333;
+        margin: 0 5px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    
+    .manual-btn.active {
+        background: #fff;
+    }
+    
+    .navigation-auto {
+        display: none;
+    }
+    
+    /* Media Queries */
+    @media (max-width: 768px) {
+        .container {
+            padding: 20px;
+            margin: 20px;
+        }
+    
+        .image-container {
+            padding: 15px;
+        }
+    
+        h1, h2 {
+            font-size: 22px;
+        }
+    
+        .about p, .contact p {
+            font-size: 16px;
+        }
+    
+        .about h1, .contact h1, .form-section h2, .diet-suggestion h3 {
+            font-size: 20px;
+        }
+    
+        .contributor .details p {
+            font-size: 14px;
+        }
+    
+        .form-group label, .form-group select {
+            font-size: 14px;
+        }
+    
+        .tumor-box {
+            width: 100%;
+            margin: 10px 0;
+        }
+    }
+    table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: #f0f2f5;
+    box-sizing: border-box;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+table th {
+    background-color: #6484d0;
+    color: white;
+}
+        /* .download-btn, .delete-btn {
+            background-color: #6484d0;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none; /* No underline */
+    
+
+        .form-section {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f8f2f2;
+        }
+
+        .form-section h2 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .download-btn, .delete-btn {
+        background-color: #6484d0;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none; /* No underline */
+        display: inline-block;
+    }
+
+    .download-btn:hover, .delete-btn:hover {
+        background-color: #4a6bb7;
+        text-decoration: none; /* No underline on hover */
+    }
+
+    .delete-btn {
+        background-color: #ff5f5f;
+    }
+
+    .delete-btn:hover {
+        background-color: #e64b4b;
+    }
+
+    /* Make download button red like delete button */
+    .download-btn {
+        background-color: #ff5f5f;
+    }
+
+    .download-btn:hover {
+        background-color: #e64b4b;
+    }
+    .btn-download{
+        background-color: cornflowerblue;
+    color: #ffffff;
+    padding: 10px 4px;
+    /* border: none; */
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    text-decoration: none;
+    display: inline-block;
+    }
+
+    .mri-image {
+        max-width: 100px;
+        max-height: 100px;
+        transition: transform 0.3s ease; /* Smooth transition for the hover effect */
+        cursor: pointer; /* Change cursor to pointer */
+    }
+
+    .mri-image:hover {
+        transform: scale(1.5); /* Scale the image on hover */
+        z-index: 10; /* Ensure the image stays above others */
+        position: relative; /* Prevent layout shifts */
+    }
+
+    .modal {
+        display: flex; /* Use flexbox to center the modal */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7); /* Dark background */
+        justify-content: center; /* Center horizontally */
+        align-items: center; /* Center vertically */
+        text-align: center;
+    }
+
+    .modal-image {
+        max-width: 90%; /* Maximum width of the modal image */
+        max-height: 90%; /* Maximum height of the modal image */
+    }
+
+    .close-button {
+        color: white;
+        float: right; /* Position close button on the top right */
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer; /* Change cursor to pointer */
+        margin: 10px; /* Add margin for spacing */
+    }
+
+
+    </style>
+    
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+        
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'dochome' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'viewreport' %}">View Reports</a><span class="notification" id="report-notification"></span></div>
+           
+            <div class="nav-box"><a href="{% url 'diet' %}">Diet</a></div>
+            <div class="nav-box"><a href="{% url 'feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'complaint' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'editprofile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+        
+        <h1>View Reports</h1>
+        
+        <div class="form-section">
+            <h2>Recent Reports</h2>
+            {% if appointments %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Date of Birth</th>
+                            <th>Gender</th>
+                            <th>Address</th>
+                            <th>Phone Number</th>
+                            <th>Email</th>
+                            <th>Result </th>
+                            <th>MRI Image</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.full_name }}</td>
+                            <td>{{ appointment.dob }}</td>
+                            <td>{{ appointment.gender }}</td>
+                            <td>{{ appointment.address }}</td>
+                            <td>{{ appointment.phone_number }}</td>
+                            <td>{{ appointment.email }}</td>
+                            <td> {{ appointment.result }}</td>
+                            <td>
+                                {% if appointment.mri_image %}
+                                    <img src="{{ appointment.mri_image.url }}" alt="MRI Image" 
+                                         class="mri-image" 
+                                         onclick="showCenteredImage('{{ appointment.mri_image.url }}', 'MRI Image');">
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                            
+                            <!-- Centered Image Display -->
+                            <div id="centeredImage" class="modal" style="display: none;">
+                                <span onclick="hideCenteredImage()" class="close-button">&times;</span>
+                                <img id="modalImage" alt="Centered Image" class="modal-image">
+                            </div>
+                            
+                            
+                            <td>
+                                <a href="{% url 'submitreport' appointment.id %}" class="btn-download">Create Report</a>
+                            
+                            
+                                
+                                <form action="{% url 'delete_report' appointment.id %}" method="POST" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="delete-btn">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No reports found for you.</p>
+            {% endif %}
+        </div>
+    
+        <div class="footer">
+            <div class="social-icons">
+
+
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'dochome' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'viewreport' %}">View Reports</a><span class="notification" id="report-notification"></span></div>
+               
+                <div class="nav-box"><a href="{% url 'diet' %}">Diet</a></div>
+                <div class="nav-box"><a href="{% url 'feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'complaint' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'editprofile' %}">Edit Profile</a></div>
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+    <script>
+        function showCenteredImage(imageUrl, altText) {
+            const centeredImageDiv = document.getElementById("centeredImage");
+            const modalImage = document.getElementById("modalImage");
+            centeredImageDiv.style.display = "flex"; // Use flexbox to center the image
+            modalImage.src = imageUrl; // Set the source of the modal image
+            modalImage.alt = altText; // Set the alt text
+        }
+        
+        function hideCenteredImage() {
+            const centeredImageDiv = document.getElementById("centeredImage");
+            centeredImageDiv.style.display = "none"; // Hide the centered image
+        }
+        </script>
+        
+</body>
+</html>

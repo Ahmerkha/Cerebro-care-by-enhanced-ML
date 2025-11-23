@@ -1,0 +1,392 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Health Guide</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f0f2f5;
+    }
+    
+    .container {
+        font-family: math;
+        max-width: 800px;
+        margin: 36px auto;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .image-container {
+        background-color: #f8f2f2;
+        text-align: center;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .image-container img {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        border-radius: 10px;
+    }
+    
+    h1 {
+        color: #6484d0;
+        font-size: 28px;
+        margin: 5px;
+        text-align: center;
+    }
+    
+    .navigation-boxes {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .nav-box {
+        background-color: #f8f2f2;
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+    }
+    
+    .nav-box a {
+        text-decoration: none;
+        color: #333;
+    }
+    
+    .health-guide {
+        margin-top: 20px;
+    }
+    
+    .health-guide h2 {
+        color: #6484d0;
+        font-size: 24px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .guide-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .guide-box {
+        background-color: #f8f2f2;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        flex: 1 1 calc(50% - 20px);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .guide-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .guide-box h3 {
+        color: #6484d0;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+    
+    .guide-box p {
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 10px;
+    }
+    
+    .read-more {
+        color: #6484d0;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    
+    .full-text {
+        display: none;
+    }
+    
+    .icon {
+        vertical-align: middle;
+        margin-right: 5px;
+    }
+    
+    .footer {
+        background-color: #f8f2f2;
+        padding: 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin-top: 30px;
+    }
+    
+    .footer h1 {
+        color: #6484d0;
+        font-size: 24px;
+        margin: 5px;
+    }
+    
+    .footer p {
+        text-wrap: nowrap;
+        margin: 10px 247px;
+        color: #333;
+    }
+    
+    .social-icons {
+        margin-top: 10px;
+    }
+    
+    .social-icons a {
+        text-decoration: none;
+        color: #333;
+        margin: 0 10px;
+        font-size: 24px;
+        transition: color 0.3s ease;
+    }
+    
+    .social-icons a:hover {
+        color: #6484d0;
+    }
+    
+    .material-icons {
+        font-size: 36px;
+        vertical-align: middle;
+    }
+    
+    
+    .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+    
+    /* Slider Styles */
+    .Slider {
+        margin-top: 42px;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        max-width: 80%;
+        overflow: hidden;
+        border-radius: 7px;
+        height: 400px;
+    }
+    
+    .slides {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+    
+    .slid-first {
+        min-width: 100%;
+        box-sizing: border-box;
+        height: 100%;
+    }
+    
+    .slid-first img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    
+    .navigation-manual {
+        position: absolute;
+        width: 100%;
+        bottom: 10px;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .manual-btn {
+        border: 2px solid #fff;
+        height: 12px;
+        width: 12px;
+        border-radius: 50%;
+        background: #333;
+        margin: 0 5px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    
+    .manual-btn.active {
+        background: #fff;
+    }
+    
+    .navigation-auto {
+        display: none;
+    }
+    
+    /* Responsive Styles */
+    @media screen and (max-width: 768px) {
+        .container {
+            margin: 20px;
+            padding: 20px;
+        }
+        .nav-box {
+            margin: 5px;
+            padding: 8px;
+        }
+        .guide-box {
+            flex: 1 1 calc(100% - 20px);
+        }
+        .footer p {
+            margin: 10px 20px;
+        }
+        .Slider {
+            height: 300px;
+        }
+    }
+    @media screen and (max-width: 480px) {
+        h1 {
+            font-size: 18px;
+        }
+        .health-guide h2 {
+            font-size: 20px;
+        }
+        .guide-box h3 {
+            font-size: 18px;
+        }
+        .guide-box p, .read-more {
+            font-size: 14px;
+        }
+        .footer h1 {
+            font-size: 20px;
+        }
+        .social-icons a {
+            font-size: 20px;
+        }
+        .Slider {
+            height: 250px;
+        }
+    }
+    
+    </style>
+    <script>
+        function toggleFullText(id) {
+            const fullText = document.getElementById(id);
+            const readMore = document.getElementById(id + '-link');
+            if (fullText.style.display === 'none') {
+                fullText.style.display = 'block';
+                readMore.innerText = 'Read less';
+            } else {
+                fullText.style.display = 'none';
+                readMore.innerText = 'Read more';
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+          
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+            <div class="nav-box"><a href="{% url 'user_view_report' %}">View Report</a></div>
+            <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div> 
+            <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+            <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'userlogin' %}">Logout</a></div>
+
+            
+        </div>
+
+        <div class="health-guide">
+            <h2>Health Guide for Brain Tumor Patients</h2>
+            <div class="guide-container">
+                <div class="guide-box">
+                    <h3>Grade I Tumors</h3>
+                    <p>Grade I tumors are benign and slow-growing. They are the least aggressive and most treatable type of brain tumors.</p>
+                    <p id="grade1-text" class="full-text">
+                        These tumors can often be removed entirely through surgery. Patients typically recover well and may not require additional treatment beyond regular monitoring.
+                        <br><strong>Precautions:</strong>
+                        <ul>
+                            <li>Avoid stress and maintain a healthy lifestyle.</li>
+                            <li>Regular follow-ups with your healthcare provider.</li>
+                        </ul>
+                    </p>
+                    <span id="grade1-text-link" class="read-more" onclick="toggleFullText('grade1-text')">Read more</span>
+                </div>
+                <div class="guide-box">
+                    <h3>Grade II Tumors</h3>
+                    <p>Grade II tumors are malignant and grow relatively slowly but can invade nearby tissue and recur as a higher grade.</p>
+                    <p id="grade2-text" class="full-text">
+                        Treatment typically involves surgery followed by radiation therapy or chemotherapy. Regular MRI scans are crucial for monitoring.
+                        <br><strong>Precautions:</strong>
+                        <ul>
+                            <li>Follow prescribed treatment plans strictly.</li>
+                            <li>Report any new symptoms to your doctor immediately.</li>
+                        </ul>
+                    </p>
+                    <span id="grade2-text-link" class="read-more" onclick="toggleFullText('grade2-text')">Read more</span>
+                </div>
+                <div class="guide-box">
+                    <h3>Grade III Tumors</h3>
+                    <p>Grade III tumors are malignant and grow quickly. They can spread to other parts of the brain and central nervous system.</p>
+                    <p id="grade3-text" class="full-text">
+                        Treatment involves aggressive therapy, including surgery, radiation, and chemotherapy. Clinical trials may be an option.
+                        <br><strong>Precautions:</strong>
+                        <ul>
+                            <li>Adhere to all treatment protocols.</li>
+                            <li>Seek support groups for mental and emotional well-being.</li>
+                        </ul>
+                    </p>
+                    <span id="grade3-text-link" class="read-more" onclick="toggleFullText('grade3-text')">Read more</span>
+                </div>
+                <div class="guide-box">
+                    <h3>Grade IV Tumors</h3>
+                    <p>Grade IV tumors, such as glioblastomas, are the most aggressive and rapidly growing type of brain tumors.</p>
+                    <p id="grade4-text" class="full-text">
+                        Treatment is intensive and may include surgery, radiation, chemotherapy, and targeted therapy. Palliative care is also important to manage symptoms and improve quality of life.
+                        <br><strong>Precautions:</strong>
+                        <ul>
+                            <li>Comprehensive treatment and regular follow-up care.</li>
+                            <li>Holistic approaches to support physical and emotional health.</li>
+                        </ul>
+                    </p>
+                    <span id="grade4-text-link" class="read-more" onclick="toggleFullText('grade4-text')">Read more</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+                <div class="nav-box"><a href="{% url 'user_view_report' %}">View Report</a></div>
+                <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div> 
+                <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+                <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

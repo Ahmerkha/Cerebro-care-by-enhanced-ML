@@ -1,0 +1,358 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Manage Reports</title>
+    <style>
+        body {
+            font-family: "Open Sans", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            font-family: math;
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .image-container img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            margin: 5px;
+            text-align: center;
+        }
+
+        .navigation-boxes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .nav-box {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.5em;
+            color: #32c5d2 !important;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #6484d0;
+            color: white;
+        }
+
+        .btn {
+            background-color: #32c5d2 !important;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 2px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #2a9d8f;
+        }
+
+        .nav-bar {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 0 5px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .nav-item:hover {
+            background-color: #e5e5e5;
+        }
+        
+        .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background-color: #f8f2f2;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-family: math;
+        }
+
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        .footer p {
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+
+        .material-icons {
+            font-size: 36px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1, h2 {
+                font-size: 24px;
+            }
+
+            th, td {
+                padding: 5px;
+            }
+
+            .btn {
+                padding: 5px 10px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-box {
+                margin: 2px;
+                padding: 5px;
+            }
+
+            h1, h2 {
+                font-size: 20px;
+            }
+
+            th, td {
+                padding: 3px;
+            }
+
+            .btn {
+                padding: 5px 8px;
+                font-size: 12px;
+            }
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #6484d0;
+            color: white;
+        }
+
+        .btn {
+            background-color: #32c5d2;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #2a9d8f;
+        }
+        .message-success{
+            padding: 10px;
+    display: flex;
+    border-radius: 8px;
+    background-color: #ddffdd;
+    color: #4caf50;
+    /* border: 1px solid #4caf50; */ 
+    justify-content: center;
+    margin: 22px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Existing content here -->
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'adminHome' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'manage_doctors' %}">Doctor</a></div>
+            <div class="nav-box"><a href="{% url 'manage_users' %}">User</a></div>
+            <div class="nav-box"><a href="{% url 'manage_reports' %}">Report</a></div>
+            <div class="nav-box"><a href="{% url 'manage_complains' %}">Complains</a></div>
+            <div class="nav-box"><a href="{% url 'manage_feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+
+        <h2>Manage Reports</h2>
+        {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags %}message-{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+        <div>
+            <h3>Report List</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Doctor Name</th>
+                            <th>Full Name</th>
+                            <th>DOB</th>
+                            <th>Gender</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.doctor_name }}</td>
+                            <td>{{ appointment.full_name }}</td>
+                            <td>{{ appointment.dob }}</td>
+                            <td>{{ appointment.gender }}</td>
+                            <td>{{ appointment.phone_number }}</td>
+                            <td>{{ appointment.email }}</td>
+                            <td>
+                                <a href="{% url 'view_appointment' appointment.id %}" class="btn">View</a>
+                                <a href="{% url 'delete_appointment' appointment.id %}" class="btn" onclick="return confirm('Are you sure you want to delete this appointment?');">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <!-- <td colspan="7">No appointments found.</td> -->
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="container">
+            <h2>Appointment Details</h2>
+            <p><strong>Doctor Name:</strong> {{ appointment.doctor_name }}</p>
+            <p><strong>Full Name:</strong> {{ appointment.full_name }}</p>
+            <p><strong>DOB:</strong> {{ appointment.dob }}</p>
+            <p><strong>Gender:</strong> {{ appointment.gender }}</p>
+            <p><strong>Phone:</strong> {{ appointment.phone_number }}</p>
+            <p><strong>Email:</strong> {{ appointment.email }}</p>
+            <p><strong>Result:</strong> {{ appointment.result }}</p>
+            
+            
+            {% if appointment.mri_image %}
+            <p><strong>MRI Image:</strong></p>
+            <img src="{{ appointment.mri_image.url }}" alt="MRI Image" style="max-width: 100%;">
+            {% endif %}
+        </div>
+        
+
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="navigation-boxes">
+                    <div class="nav-box"><a href="{% url 'adminHome' %}">Home</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_doctors' %}">Doctor</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_users' %}">User</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_reports' %}">Report</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_complains' %}">Complains</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_feedback' %}">Feedback</a></div>
+                </div>
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

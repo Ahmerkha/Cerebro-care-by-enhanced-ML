@@ -1,0 +1,198 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Sign In</title>
+    <style>
+        body {
+            font-family: "Open Sans", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 36px auto;
+            padding: 19px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            display: flex;
+            align-items: center; /* Align items vertically */
+        }
+
+        .Tumoer-logo {
+            width: 100px;
+            margin-right: 10px; /* Add some spacing between logo and text */
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            font-style: normal;
+            font-family: math;
+            margin: 5px;
+        }
+        h2 {
+            text-align: center;
+            font-size: 1.5em;
+            margin-block-start: 0.83em;
+            margin-block-end: 1.83em;
+            margin-inline-start: 27px;
+            margin-inline-end: -15px;
+            font-weight: 300;
+            unicode-bidi: normal;
+            color: #32c5d2 !important; /* Change color of the h2 */
+            font-family: "Open Sans", sans-serif;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            height: 53px;
+            background: #e5e5e5;
+            padding: 19px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            box-sizing: border-box;
+            margin-bottom: 19px;
+        }
+
+        .login,
+        .signup {
+            margin-top: 20px;
+            background-color: #32c5d2 !important;
+            color: white;
+            font-size: large;
+            border: none;
+            padding: 16px 53px;
+            border-radius: 16px;
+            cursor: pointer;
+            width: calc(50% - 5px);/* Adjust the width to fit in the same row with spacing */
+        }
+
+        .rememberme {
+            margin-top: 20px; /* Add some space from the top */
+            color: #8290a3 !important; /* Change color of the remember me label */
+            font-size: 14px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #9fa3a4;
+            margin: 20px 0;
+        }
+
+        .portal-list {
+            list-style: inherit;
+            padding: 0;
+            margin-left: 33px;
+            margin-top: 32px;
+        }
+
+        .portal-list li {
+            color: #337ab7;
+            font-family: math;
+            font-size: 21px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .portal-list li a {
+            color: #337ab7;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .portal-list li a:hover {
+            text-decoration: none;
+        }
+
+        /* Hidden class for demonstration purposes */
+        .hidden {
+            display: none;
+        }
+
+        .signup a {
+            color: white;
+            text-decoration: none; /* Remove underline */
+        }
+
+        .signup a:hover {
+            text-decoration: none; /* Ensure no underline on hover */
+        }
+        .login a {
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="../images/logo.jpeg" alt="Brain Tumor Logo" class="Tumoer-logo">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+        
+        <h2>User Portal Sign In</h2>
+
+        <form action="/User/User_dashboard/home.html" method="post">  Corrected action path -->
+            <!-- <input type="text" name="email" placeholder="Email">
+            <input type="password" name="password" placeholder="Password">
+
+            <label class="rememberme">
+                <input type="checkbox" name="remember" value="1">Remember
+                <span></span>
+            </label>
+
+            <div class="button-group">
+                <button type="submit" class="btn login" id="loginBtn"><a href="/User/User_dashboard/home.html">Login</a></button>
+                <button class="btn signup" id="usersignup">  Added ID here -->
+                    <!-- <a href="/User/User_SignUp.html">Sign Up</a>
+                </button>
+            </div>
+
+            <hr> Horizontal line -->
+
+            <!-- <ul class="portal-list">
+                <li><a href="../Admin/Admin_login.html">Admin Portal</a></li>
+                <li><a href="/User/User_login.html">User Portal</a></li>
+                <li><a href="/Doctor/Doctor_login.html">Doctor Portal</a></li>
+            </ul>
+        </form>
+    </div> 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signupButton = document.getElementById('usersignup');
+            if (signupButton) {
+                signupButton.addEventListener('click', function(event) {
+                    event.preventDefault(); // Prevent default link behavior
+                    window.location.href = "/User/User_SignUp.html";
+                });
+            } else {
+                console.error("Element with ID 'usersignup' not found.");
+            }
+
+            const loginButton = document.getElementById('loginBtn');
+            if (loginButton) {
+                loginButton.addEventListener('click', function(event) {
+                    event.preventDefault(); // Prevent default form submission
+                    window.location.href = "/User/User_dashboard/home.html";
+                });
+            } else {
+                console.error("Element with ID 'loginBtn' not found.");
+            }
+        });
+    </script>
+</body>
+</html> --> 

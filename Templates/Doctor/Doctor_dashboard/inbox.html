@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Inbox</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #6484d0;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .inbox-container {
+            margin-top: 20px;
+        }
+
+        .message-box {
+            background-color: #f8f2f2;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-box h3 {
+            margin: 0;
+            color: #333;
+        }
+
+        .message-box p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .message-box .notification {
+            color: #28a745;
+            font-size: 14px;
+        }
+
+        .reply-btn {
+            background-color: #6484d0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .reply-btn:hover {
+            background-color: #4a6bb7;
+        }
+
+        .no-messages {
+            text-align: center;
+            color: #555;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Inbox</h1>
+
+        <div class="inbox-container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message-box">
+                        <h3>From: Admin</h3>
+                        <p>{{ message.text }}</p>
+                        {% if message.is_reviewed %}
+                            <p class="notification">Reviewed by Admin</p>
+                        {% else %}
+                            <p class="notification">Not yet reviewed</p>
+                        {% endif %}
+                        <!-- <button class="reply-btn" onclick="replyMessage({{ message.id }})">Reply</button> -->
+
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-messages">You have no messages in your inbox.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function replyMessage(messageId) {
+            // Redirect to a reply page or handle reply logic here
+            window.location.href = `/reply/${messageId}/`;
+        }
+    </script>
+</body>
+</html>

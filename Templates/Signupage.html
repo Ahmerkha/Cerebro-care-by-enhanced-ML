@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Sign Up</title>
+    <style>
+        body {
+            font-family: "Open Sans", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            font-family: math;
+            max-width: 500px;
+            margin: 70px auto;
+            padding: 19px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: 650px; /* Adjusted height to fit content */
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+        }
+
+        .Tumoer-logo {
+            width: 100px;
+            margin-right: 10px;
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            margin: 5px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.5em;
+            margin: 0.83em 0 1.83em;
+            font-weight: 300;
+            color: #32c5d2;
+            font-family: "Open Sans", sans-serif;
+        }
+
+        .signup-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .signup-row {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            gap: 20px;
+        }
+
+        .signup-box {
+            width: 45%;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none; /* Remove underline from <a> tags */
+        }
+
+        .signup-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .signup-box img {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+
+        .signup-box h3 {
+            color: #6484d0;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .signup-box p {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .admin-box {
+            width: 45%;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none; /* Remove underline from <a> tags */
+        }
+
+        .admin-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .admin-box img {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+
+        .admin-box h3 {
+            color: #6484d0;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .admin-box p {
+            color: #333;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Brain Tumor Logo" class="Tumoer-logo">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+
+        <h2>Sign Up Portal</h2>
+
+        <div class="signup-container">
+            <div class="signup-row">
+                <!-- Link to the doctor signup view -->
+                <a href="{% url 'doctorlogin' %}" class="signup-box">
+                    <img src="{% static 'images/Doctor.png' %}" alt="Doctor Icon">
+                    <h3>Doctor</h3>
+                    <p>Sign up as a doctor and join our platform.</p>
+                </a>
+                
+                <!-- Link to the user signup view -->
+                <a href="{% url 'userlogin' %}" class="signup-box">
+                    <img src="{% static 'images/user.png' %}" alt="User Icon">
+                    <h3>User</h3>
+                    <p>Sign up as a user and access our services.</p>
+                </a>
+                   <!-- Link to the admin signup view -->
+<!-- Link to the admin login view -->
+<a href="{% url 'administrationlogin' %}" class="admin-box">
+    <img src="{% static 'images/user.png' %}" alt="Admin Icon">
+    <h3>Admin</h3>
+    <p>Sign in as an admin and manage the platform.</p>
+</a>
+
+            </div>
+
+         
+        </div>
+    </div>
+</body>
+</html>

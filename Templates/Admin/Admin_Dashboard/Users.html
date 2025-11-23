@@ -1,0 +1,517 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: "math";
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            font-family: math;
+    max-width: 800px;
+    margin: 36px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .image-container img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            margin: 5px;
+            text-align: center;
+        }
+
+        .navigation-boxes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .nav-box {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.5em;
+            color: #32c5d2 !important;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #6484d0;
+            color: white;
+        }
+
+        .btn {
+            border-color:  #32c5d2 !important;
+            background-color: #32c5d2 !important;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 2px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #2a9d8f;
+        }
+
+        .nav-bar {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 0 5px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .nav-item:hover {
+            background-color: #e5e5e5;
+        }
+
+        .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background-color: #f8f2f2;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        .footer p {
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+
+        .material-icons {
+            font-size: 36px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1, h2 {
+                font-size: 24px;
+            }
+
+            th, td {
+                padding: 5px;
+            }
+
+            .btn {
+                padding: 5px 10px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-box {
+                margin: 2px;
+                padding: 5px;
+            }
+
+            h1, h2 {
+                font-size: 20px;
+            }
+
+            th, td {
+                padding: 3px;
+            }
+
+            .btn {
+                padding: 5px 8px;
+                font-size: 12px;
+            }
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .popup-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close {
+            color: #b6b3b3;
+            float: right;
+         
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .popup h3 {
+            color: #6484d0;
+            margin: 0 0 10px;
+        }
+
+        .popup label {
+            display: block;
+            margin: 8px 0 4px;
+        }
+
+        .popup input[type="text"],
+        .popup input[type="email"] {
+            width: 95%;
+            padding: 10px;
+            margin: 5px 0 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .header {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header img {
+            display: block;
+            max-width: 100%;
+            margin: auto;
+            margin-bottom: 2%;
+        }
+        .message-success{
+            padding: 10px;
+    display: flex;
+    border-radius: 8px;
+    background-color: #ddffdd;
+    color: #4caf50;
+    /* border: 1px solid #4caf50; */ 
+    justify-content: center;
+    margin: 22px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header ">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'adminHome' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'manage_doctors' %}">Doctor</a></div>
+            <div class="nav-box"><a href="{% url 'manage_users' %}">User</a></div>
+            <div class="nav-box"><a href="{% url 'manage_reports' %}">Report</a></div>
+            <div class="nav-box"><a href="{% url 'manage_complains' %}">Complains</a></div>
+            <div class="nav-box"><a href="{% url 'manage_feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+
+        {% block content %}
+        <h2>Manage Users</h2>
+        {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags %}message-{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <button class="btn edit-btn" data-id="{{ user.id }}" data-username="{{ user.username }}" data-email="{{ user.email }}">Update</button>
+                        <button class="btn delete-btn" data-id="{{ user.id }}">Delete</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+      
+        <!-- <form method="GET" action="{% url 'manage_users' %}" style="margin-bottom: 20px;">
+    <input type="text" name="search" placeholder="Search username" value="{{ search_query }}" 
+    style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 70%;">
+<button type="submit" class="btn" style="padding: 8px 16px;">Search</button>
+</form>
+
+{% if search_query %}
+{% if users.exists %}
+ <table>
+     <thead>
+         <tr>
+             <th>ID</th>
+             <th>Username</th>
+             <th>Email</th>
+         </tr>
+     </thead>
+     <tbody>
+         {% for user in users %}
+         <tr>
+             <td>{{ user.id }}</td>
+             <td>{{ user.username }}</td>
+             <td>{{ user.email }}</td>
+         </tr>
+         {% endfor %}
+     </tbody>
+ </table>
+{% else %}
+ <p>No record found for username "{{ search_query }}".</p> 
+ {% endif %}
+{% else %}
+<p>Please enter a username to search.</p> 
+{% endif %} 
+  -->
+
+        <div id="editUserPopup" class="popup">
+            <div class="popup-content">
+                <span class="close">&times;</span>
+                <h3>Edit User</h3>
+                <form id="editUserForm">
+                    <input type="hidden" id="editUserId" name="user_id">
+                    <label for="editUsername">Username:</label>
+                    <input type="text" id="editUsername" name="username" required>
+                    <label for="editEmail">Email:</label>
+                    <input type="email" id="editEmail" name="email" required>
+                    <button type="submit" class="btn">Update</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="deleteUserPopup" class="popup">
+            <div class="popup-content">
+                <span class="close">&times;</span>
+                <h3>Delete User</h3>
+                <p>Are you sure you want to delete this user?</p>
+                <button id="confirmDelete" class="btn">Delete</button>
+                <button class="close btn">Cancel</button>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="navigation-boxes">
+                    <div class="nav-box"><a href="{% url 'adminHome' %}">Home</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_doctors' %}">Doctor</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_users' %}">User</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_reports' %}">Report</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_complains' %}">Complains</a></div>
+                    <div class="nav-box"><a href="{% url 'manage_feedback' %}">Feedback</a></div>
+                    <div class="nav-box"><a href="{% url 'administrationlogin' %}">Logout</a></div>
+                </div>
+            </div>
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Open Edit User Popup
+        document.querySelectorAll('.edit-btn').forEach(button => {
+            button.onclick = function() {
+                const userId = this.getAttribute('data-id');
+                const username = this.getAttribute('data-username');
+                const email = this.getAttribute('data-email');
+
+                document.getElementById('editUserId').value = userId;
+                document.getElementById('editUsername').value = username;
+                document.getElementById('editEmail').value = email;
+
+                document.getElementById('editUserPopup').style.display = 'block';
+            }
+        });
+
+        // Open Delete User Popup
+        document.querySelectorAll('.delete-btn').forEach(button => {
+            button.onclick = function() {
+                const userId = this.getAttribute('data-id');
+                document.getElementById('deleteUserPopup').setAttribute('data-id', userId);
+                document.getElementById('deleteUserPopup').style.display = 'block';
+            }
+        });
+
+        // Close Popups
+        document.querySelectorAll('.close').forEach(span => {
+            span.onclick = function() {
+                document.getElementById('editUserPopup').style.display = 'none';
+                document.getElementById('deleteUserPopup').style.display = 'none';
+            }
+        });
+
+        // Handle Edit User Form Submission
+        document.getElementById('editUserForm').onsubmit = function(event) {
+            event.preventDefault();
+
+            const userId = document.getElementById('editUserId').value;
+            const username = document.getElementById('editUsername').value;
+            const email = document.getElementById('editEmail').value;
+
+            fetch("{% url 'update_user' %}", {
+                method: "POST",
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({
+                    user_id: userId,
+                    username: username,
+                    email: email,
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    location.reload(); // Refresh the page to reflect the updated user details
+                } else {
+                    alert(data.message || 'Failed to update user.');
+                }
+            });
+        };
+
+        // Handle Delete User Confirmation
+        document.getElementById('confirmDelete').onclick = function() {
+            const userId = document.getElementById('deleteUserPopup').getAttribute('data-id');
+
+            fetch("{% url 'delete_user' %}", {
+                method: "POST",
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({ user_id: userId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'deleted') {
+                    location.reload(); // Refresh the page to reflect the deleted user
+                } else {
+                    alert(data.message || 'Failed to delete user.');
+                }
+            });
+        };
+    </script>
+
+    {% endblock %}
+
+    </body>
+</html>

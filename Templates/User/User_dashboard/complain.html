@@ -1,0 +1,506 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Complaint</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            font-family: math;
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative; /* Added for positioning the popup */
+        }
+
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .image-container img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            font-style: normal;
+            margin: 5px;
+            text-align: center;
+        }
+
+        .navigation-boxes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-box {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .feedback-box, .complaint-box {
+            background-color: #f8f2f2;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .feedback-box h2, .complaint-box h2 {
+            color: #6484d0;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        .submit-btn {
+            background-color: #6484d0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #4a6bb7;
+        }
+
+        .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background-color: #f8f2f2;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-family: math;
+        }
+
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        .footer p {
+            margin: 10px 10px;
+            color: #333;
+            text-wrap: nowrap;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+
+        .material-icons {
+            font-size: 36px;
+            vertical-align: middle;
+        }
+
+        /* Notification Badge */
+        .notification {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 4px 8px;
+            font-size: 12px;
+            display: none; /* Initially hidden */
+        }
+
+        /* Popup Modal */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0,0,0); /* Fallback color */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto; /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; /* Could be more or less, depending on screen size */
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 3D effect */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .image-container {
+                padding: 15px;
+            }
+
+            h1, h2 {
+                font-size: 22px;
+            }
+
+            textarea {
+                height: 80px;
+                padding: 8px;
+            }
+
+            .submit-btn {
+                font-size: medium;
+                padding: 8px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1, h2 {
+                font-size: 18px;
+            }
+
+            .submit-btn {
+                font-size: small;
+                padding: 6px 12px;
+            }
+        }
+
+        .messages {
+            margin: 20px 0;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .message.success {
+            border-radius: 8px;
+            background-color: #d4edda; /* Green background */
+            color: #4caf50; /* Dark green text */
+        }
+
+        .message.error {
+            border-radius: 8px;
+            background-color: #f8d7da; /* Red background */
+            color: #721c24; /* Dark red text */
+        }
+
+        /* Additional styles for form elements */
+        .input-container input {
+            width: 100%;
+            height: 32px;
+            font-family: math;
+            margin-bottom: 9px;
+        }
+
+        .input-container textarea {
+            transition: all 0.3s ease;
+        }
+
+        textarea {
+            width: 98.5%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+                /* Icon Button */
+                .reviews-btn {
+            display: inline-block;
+            background-color: #6484d0;
+            color: #fff;
+            padding: 10px;
+            border-radius: 50%;
+            font-size: 24px;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+        .reviews-btn:hover {
+            background-color: #4a6bb7;
+        }
+
+        /* Popup Modal */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        /* Reviews section */
+        .reviews-section h3 {
+            margin-top: 0;
+            color: #6484d0;
+        }
+
+        .reviews-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .reviews-section li {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+        
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+            <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+            <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+            <div class="nav-box"><a href="{% url 'view_diet' %}"> Diet</a></div> 
+            <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+            <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+            
+            <!-- <div class="nav-box"><a href="{% url 'user_reviews' %}">View Reviews</a></div>  -->
+            <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+ 
+        <div class="complaint-box">
+            
+            <h2>Complaint</h2>
+            <div class="messages">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        <form id="complaintForm" method="post">
+            {% csrf_token %}
+            <div class="input-container">
+                <input type="text" name="username" placeholder="Name" value="{{ current_user.username }}" readonly>
+
+            </div>
+        
+            <div class="input-container textarea-container">
+                <textarea name="user_message" rows="4" placeholder="Message" required></textarea>
+            </div>
+        
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+
+        </div>
+        
+        <div class="reviews-btn">
+            <a href="{% url 'user_reviews' %}" onclick="openModal(event)" style="color: white; text-decoration: none;">
+                <i class="fa-solid fa-comments"></i> <!-- Font Awesome Comments Icon -->
+            </a>
+        </div>
+        
+        <!-- The Modal -->
+        <div id="myModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                
+                <!-- Section for reviews -->
+                <div id="review-content">
+                    <p>Loading reviews...</p> <!-- Placeholder while fetching data -->
+                </div>
+        
+            </div>
+        </div>
+        
+        
+        
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+                <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+                <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+                <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+                <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+                <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+</div>
+
+<script>
+   function openModal(event) {
+    event.preventDefault(); // Prevent default link behavior
+
+    // Show modal
+    document.getElementById("myModal").style.display = "block";
+
+    // Fetch reviews and complaints dynamically via AJAX
+    fetch("{% url 'user_reviews' %}", {  // Corrected URL here
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'  // Mark this request as AJAX
+        }
+    })
+    .then(response => response.json())  // Convert the response to JSON
+    .then(data => {
+        const reviewContent = document.getElementById('review-content');
+        reviewContent.innerHTML = '';  // Clear previous content
+
+        // Check if there are reviews and display them
+        if (data.reviews.length > 0) {
+            const reviewsList = document.createElement('ul');
+            data.reviews.forEach(review => {
+                const listItem = document.createElement('li');
+                listItem.textContent = review.review;  // Display the review text
+                reviewsList.appendChild(listItem);
+            });
+            reviewContent.appendChild(reviewsList);
+        } else {
+            reviewContent.innerHTML = '<p>No reviews found.</p>';
+        }
+        })
+        .catch(error => {
+            console.error('Error fetching reviews and complaints:', error);
+            document.getElementById('review-content').innerHTML = '<p>Error loading reviews.</p>';
+            document.getElementById('complaints-section').innerHTML = '<p>Error loading complaints.</p>';
+        });
+    }
+
+    function closeModal() {
+        document.getElementById("myModal").style.display = "none";
+    }
+
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+        if (event.target == document.getElementById("myModal")) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
+

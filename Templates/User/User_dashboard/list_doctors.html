@@ -1,0 +1,685 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"> <!-- Google Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <title>Doctor Portfolio</title>
+    <style>
+        /* body {
+            font-family: maths;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4; /* Background color for the entire page */
+        
+         */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+         .form-container {
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            background-color: #f7f7f7;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-right: 15px;
+        }
+
+        .form-row .form-group:last-child {
+            margin-right: 0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3), inset 0px 0px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+            transition: transform 0.3s ease-in-out;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .modal-content:hover {
+            transform: translateY(-10px);
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #6484d0;
+        }
+
+        .modal-content label {
+            text-align: justify;
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        .modal-content input[type="text"],
+        .modal-content input[type="email"],
+        .modal-content input[type="date"],
+        .modal-content input[type="file"],
+        .modal-content textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .modal-content input[type="text"]:focus,
+        .modal-content input[type="email"]:focus,
+        .modal-content input[type="date"]:focus,
+        .modal-content textarea:focus {
+            outline: none;
+            box-shadow: 0 0 5px rgba(100, 132, 208, 0.5);
+        }
+
+        .modal-content input[type="radio"] {
+            margin: 0 10px 0 0;
+        }
+
+        .modal-content button {
+            padding: 12px 25px;
+            background-color: #6484d0;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-content button:hover {
+            background-color: #2a9d8f;
+        }
+
+        .modal-content .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-content .close:hover {
+            color: #333;
+        }
+
+        .modal-content img {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            width: 30%;
+        }
+
+        /* Add a 3D effect to the input form container */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding-top: 50px;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .modal.active .modal-content {
+            animation: popIn 0.4s forwards;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .container {
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .image-container img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            font-style: normal;
+            margin: 5px;
+            text-align: center;
+        }
+
+        .doctor-portfolio {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .doctor-card {
+            background-color: #f8f2f2;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+            padding: 15px;
+            transition: transform 0.2s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+        }
+
+        .doctor-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            object-fit: cover; /* Ensures the image covers the container without distortion */
+            border: 3px solid #6484d0; /* Border for the icon */
+        }
+
+        .doctor-card h3 {
+            margin: 10px 0;
+            color: #6484d0;
+            font-weight: 500;
+        }
+
+        .doctor-card p {
+            margin: 5px 0;
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #6484d0;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            z-index: 1000; /* Make sure it's on top */
+        }
+
+        .fab:hover {
+            background-color: #2a9d8f;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        @media screen and (max-width: 768px) {
+            .doctor-card {
+                width: 90%; /* Make cards full width on smaller screens */
+            }
+
+            h1 {
+                font-size: 24px; /* Adjust font size for smaller screens */
+            }
+        } 
+       
+        .navigation-boxes {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-box {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+
+     
+        .footer {
+            background-color: #f8f2f2;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        .footer p {
+            margin: 10px auto; /* Center align */
+            color: #333;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+
+        .material-icons {
+            font-size: 36px;
+            vertical-align: middle;
+        }
+
+        .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+
+        /* Slider Styles */
+        .Slider {
+            margin-top: 42px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            max-width: 80%;
+            overflow: hidden;
+            border-radius: 7px;
+            height: 400px;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slid-first {
+            min-width: 100%;
+            box-sizing: border-box;
+            height: 100%; /* Ensure the image container takes up full height */
+        }
+
+        .slid-first img {
+            width: 100%;
+            height: 100%; /* Make sure the image covers the container */
+            object-fit: cover; /* Ensure the image covers the container without distortion */
+            border-radius: 10px;
+        }
+
+        .navigation-manual {
+            position: absolute;
+            width: 100%;
+            bottom: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .manual-btn {
+            border: 2px solid #fff;
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            background: #333;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .manual-btn.active {
+            background: #fff;
+        }
+
+        .navigation-auto {
+            display: none;
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: #6484d0;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .fab:hover {
+            background-color: #2a9d8f;
+        }
+
+        /* Doctor List Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .doctor-portfolio {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .doctor-card {
+            background-color: #f8f2f2;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .doctor-card img {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .doctor-card h3 {
+            margin: 10px 0;
+            color: #6484d0;
+        }
+
+        .doctor-card p {
+            margin: 5px 0;
+            text-decoration: none; /* Remove underline from links */
+            color: inherit;
+        }
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 999; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            background-color: rgba(0, 0, 0, 0.5); /* Black w/ opacity */
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto; /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; /* Could be more or less, depending on screen size */
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        /* Responsive Styles */
+        .doctor-link {
+    text-decoration: none; /* Remove underline */
+    color: inherit; /* Inherit color from parent element */
+}
+
+.doctor-link:hover {
+    color: inherit; /* Keep the same color on hover */
+}
+
+.doctor-link:active {
+    color: inherit; /* Keep the same color when clicked */
+}
+
+     </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+        
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+            <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+            <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+            <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+            <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+            <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+
+        <h1>Doctor Portfolio</h1>
+
+        <!-- <div class="doctor-portfolio">
+            {% for doctor in doctors %}
+            <div class="doctor-card" onclick="openDoctorForm('{{ doctor.doctor_name }}')">
+                <img class="doctor-icon" src="{% static 'images/Doctor.png' %}" alt="{{ doctor.doctor_name }}">
+                <h3>Dr. {{ doctor.doctor_name }}</h3>
+                <p><strong>Specialization:</strong> {{ doctor.doctor_specialization }}</p>
+                <p><strong>Contact:</strong> {{ doctor.doctor_contactinfo }}</p>
+                <p><strong>Email:</strong> {{ doctor.doctor_email }}</p>
+            </div>
+            {% endfor %}
+        </div> -->
+        <div class="doctor-portfolio">
+            {% for doctor in doctors %}
+            <a href="{% url 'User_report' doctor.id %}" class="doctor-link">
+                <div class="doctor-card">
+                    <img class="doctor-icon" src="{% static 'images/Doctor.png' %}" alt="{{ doctor.doctor_name }}">
+                    <h3>Dr. {{ doctor.doctor_name }}</h3>
+                    <p><strong>Specialization:</strong> {{ doctor.doctor_specialization }}</p>
+                    <p><strong>Contact:</strong> {{ doctor.doctor_contactinfo }}</p>
+                    <p><strong>Email:</strong> {{ doctor.doctor_email }}</p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        
+        
+        
+<!-- Overlay -->
+<div id="overlay" class="modal"></div>
+<div class="footer">
+    <div class="social-icons">
+        <a href=""><i class="fa-brands fa-facebook"></i></a>
+        <a href=""><i class="fa-brands fa-instagram"></i></a>
+        <a href=""><i class="fa-brands fa-twitter"></i></a>
+        <a href=""><i class="fa-brands fa-youtube"></i></a>
+    </div>
+    <div class="Footerbottom">
+        <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+        <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+        <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+        <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+        <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+        <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+        <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+        <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+        <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+    </div> 
+    <p>© 2024 CerebroCare. All rights reserved.</p>
+</div>
+</div>
+
+</body>
+
+</html>

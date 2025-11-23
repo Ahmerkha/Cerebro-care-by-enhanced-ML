@@ -1,0 +1,393 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>History Page</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .container {
+        font-family: math;
+        max-width: 800px;
+        margin: 36px auto;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .image-container {
+        background-color: #f8f2f2;
+        text-align: center;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .image-container img {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        border-radius: 10px;
+    }
+    
+    h1 {
+        color: #6484d0;
+        font-size: 28px;
+        font-style: normal;
+        margin: 5px;
+        text-align: center;
+    }
+    
+    .navigation-boxes {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .nav-box {
+        background-color: #f8f2f2;
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+    }
+    
+    .nav-box a {
+        text-decoration: none;
+        color: #333;
+    }
+    
+    .history h2 {
+        color: #6484d0;
+        font-size: 24px;
+        margin-bottom: 10px;
+        margin-top: 20px;
+        text-align: center;
+    }
+    
+    .history-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .history-item {
+        background-color: #f8f2f2;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .history-item h2 {
+        color: #6484d0;
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+    
+    .history-item p {
+        margin: 0;
+    }
+    
+    .no-data {
+        text-align: center;
+        color: #888;
+    }
+    
+    .footer {
+        background-color: #f8f2f2;
+        padding: 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin-top: 30px;
+    }
+    
+    .footer h1 {
+        color: #6484d0;
+        font-size: 24px;
+        margin: 5px;
+    }
+    
+    .footer p {
+        text-wrap: nowrap;
+        margin: 10px 247px;
+        color: #333;
+    }
+    
+    .social-icons {
+        margin-top: 10px;
+    }
+    
+    .social-icons a {
+        text-decoration: none;
+        color: #333;
+        margin: 0 10px;
+        font-size: 24px;
+        transition: color 0.3s ease;
+    }
+    
+    .social-icons a:hover {
+        color: #6484d0;
+    }
+    
+    .material-icons {
+        font-size: 36px;
+        vertical-align: middle;
+    }
+    
+    .Footerbottom {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    /* Slider Styles */
+    .Slider {
+        margin-top: 42px;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        max-width: 80%;
+        overflow: hidden;
+        border-radius: 7px;
+        height: 400px;
+    }
+    
+    .slides {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+    
+    .slid-first {
+        min-width: 100%;
+        box-sizing: border-box;
+        height: 100%; /* Ensure the image container takes up full height */
+    }
+    
+    .slid-first img {
+        width: 100%;
+        height: 100%; /* Make sure the image covers the container */
+        object-fit: cover; /* Ensure the image covers the container without distortion */
+        border-radius: 10px;
+    }
+    
+    .navigation-manual {
+        position: absolute;
+        width: 100%;
+        bottom: 10px;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .manual-btn {
+        border: 2px solid #fff;
+        height: 12px;
+        width: 12px;
+        border-radius: 50%;
+        background: #333;
+        margin: 0 5px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    
+    .manual-btn.active {
+        background: #fff;
+    }
+    
+    .navigation-auto {
+        display: none;
+    }
+    
+    /* Responsive Styles */
+    @media screen and (max-width: 768px) {
+        .container {
+            margin: 20px;
+            padding: 20px;
+        }
+        .nav-box {
+            margin: 5px;
+            padding: 8px;
+        }
+        .footer p {
+            margin: 10px -9px;
+        }
+        .Slider {
+            height: 300px;
+        }
+    }
+    
+    @media screen and (max-width: 480px) {
+        h1 {
+            font-size: 18px;
+        }
+        .history h2 {
+            font-size: 20px;
+        }
+        .history-item h2 {
+            font-size: 20px;
+        }
+        .history-item p {
+            font-size: 14px;
+        }
+        .footer h1 {
+            font-size: 20px;
+        }
+        .social-icons a {
+            font-size: 20px;
+        }
+        .Slider {
+            height: 250px;
+        }
+    }
+    .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.history-table th, .history-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.history-table th {
+    background-color: #6484d0;
+    color: white;
+}
+
+.history-table tr:nth-child(even) {
+    background-color: #f8f2f2;
+}
+
+.history-table tr:hover {
+    background-color: #e0e0e0;
+}
+.history-table td img {
+    display: block; /* Ensures only one image is displayed in the layout */
+    max-width: 100%; /* Restricts image width to fit within the cell */
+    margin: 0 auto; /* Centers the image in the table cell */
+}
+
+/* Hides duplicate MRI images within the same cell */
+.history-table td img:nth-child(n+2) {
+    display: none; /* Hides additional images beyond the first */
+}
+
+/* Optional: Style for the image cell */
+.history-table td {
+    position: relative; /* Keeps the cell layout intact */
+    overflow: hidden; /* Prevents content overflow */
+}
+
+/* Optional: Add padding for better spacing */
+.history-table td img {
+    padding: 5px;
+}
+
+</style>    
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+        
+       
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+            <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+            <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+            <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+            <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+            <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+
+            
+        </div>
+        <div class="history">
+            <h2>History</h2>
+            {% if reports %}
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Physician</th>
+                            <th>Diagnosis Type</th>
+                            <th>Result</th>
+                            <th>Diagnosis Date</th>
+                            <th>MRI Image</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for report in reports %}
+                            <tr>
+                                <td>{{ report.first_name }}</td>
+                                <td>{{ report.email }}</td>
+                                <td>Dr. {{ report.physician_first_name }} {{ report.physician_last_name }}</td>
+                                <td>{{ report.diagnosis_type }}</td>
+                                <td>{{ report.tumor_class }}</td>
+                                <td>{{ report.diagnosis_date }}</td>
+                                <td>
+                                    {% with displayed_image=False %}
+                                        {% for appointment in appointments %}
+                                            {% if appointment.email == report.email and not displayed_image %}
+                                                {% if appointment.mri_image %}
+                                                    <img src="{{ appointment.mri_image.url }}" alt="MRI Image" style="max-width: 100%;">
+                                                    {% with displayed_image=True %}{% endwith %}
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% endwith %}
+                                </td>
+                                
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="no-data">No Data Found</p>
+            {% endif %}
+        </div>
+        
+        
+        
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+                <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+                <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+                <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+                <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+                <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

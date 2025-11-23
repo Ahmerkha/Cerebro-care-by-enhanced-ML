@@ -1,0 +1,464 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>@import url('https://fonts.googleapis.com/css2?family=Material+Icons');
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            font-family: math;
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .image-container img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            margin: 5px;
+            text-align: center;
+            white-space: nowrap; /* Prevent text from wrapping */
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .navigation-boxes {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-box {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 0 5px;
+            border-radius: 5px;
+        }
+        
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+        
+        h2 {
+            margin: 5px 0;
+            color: #32c5d2 !important;
+        }
+        
+        .dummy-text {
+            text-align: center;
+            overflow: hidden;
+            max-height: 13.5em;
+            width: 97%;
+            background-color: #f8f2f2;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 11px;
+            position: relative;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 21px;
+            margin-top: 21px;
+        }
+        
+        .dummy-text:hover {
+            max-height: 100%;
+        }
+        
+        p {
+            text-align: justify;
+        }
+        
+        .tumor-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tumor-box {
+            width: 30%;
+            background-color: #f8f2f2;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .tumor-box:hover {
+            transform: translateY(-10px);
+        }
+        
+        .tumor-box img {
+            width: 100%;
+            height: 217px; /* Ensures all images have the same height */
+            border-radius: 10px;
+        }
+        
+        .tumor-box h3 {
+            color: #6484d0;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        
+        .tumor-box .brief {
+            display: block;
+        }
+        
+        .tumor-box .detail {
+            display: none;
+            text-align: left;
+            font-size: 14px;
+        }
+        
+        .tumor-box:hover .brief {
+            display: none;
+        }
+        
+        .tumor-box:hover .detail {
+            display: block;
+        }
+        
+        .tumor-box .enlarged {
+            width: 100%;
+            height: auto;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            max-height: 90%;
+            cursor: zoom-out;
+        }
+        
+        .footer {
+    background-color: #f8f2f2;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+        
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+        
+        .footer p {
+            margin: 10px auto;
+            color: #333;
+            max-width: 100%; /* Ensure it stays within the container */
+            white-space: nowrap; /* Prevent text from wrapping */
+            /* overflow: hidden;
+            text-overflow: ellipsis; */
+        }
+        
+        .social-icons {
+            margin-top: 10px;
+        }
+        
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+        
+        .material-icons {
+            font-size: 36px;
+            vertical-align: middle;
+        }
+        
+        .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Slider Styles */
+        .Slider {
+            margin-top: 42px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            max-width: 80%;
+            overflow: hidden;
+            border-radius: 7px;
+            height: 400px;
+        }
+        
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slid-first {
+            min-width: 100%;
+            box-sizing: border-box;
+            height: 100%; /* Ensure the image container takes up full height */
+        }
+        
+        .slid-first img {
+            width: 100%;
+            height: 100%; /* Make sure the image covers the container */
+            object-fit: cover; /* Ensure the image covers the container without distortion */
+            border-radius: 10px;
+        }
+        
+        .navigation-manual {
+            position: absolute;
+            width: 100%;
+            bottom: 10px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .manual-btn {
+            border: 2px solid #fff;
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            background: #333;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .manual-btn.active {
+            background: #fff;
+        }
+        
+        .navigation-auto {
+            display: none;
+        }
+        
+        /* Responsive Styles */
+        @media screen and (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            .nav-box {
+                margin: 5px;
+                padding: 8px;
+            }
+            .footer p {
+                margin: 10px 10px; /* Center align */
+            }
+            .Slider {
+                height: 300px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            h1 {
+                font-size: 18px;
+            }
+            h2 {
+                font-size: 20px;
+            }
+            .dummy-text {
+                padding: 10px;
+            }
+            .tumor-box {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            .footer h1 {
+                font-size: 20px;
+            }
+            .social-icons a {
+                font-size: 20px;
+            }
+            .Slider {
+                height: 250px;
+            }
+        }
+         </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+            <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+            <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+            <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+            <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+            <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'doctor_logout' %}">Logout</a></div>
+
+        </div>
+        
+
+        <div class="Slider">
+            <div class="slides">
+                <div class="slid-first">
+                    <img src="{% static 'images/img1.png' %}" alt="Slide 1">
+
+                </div>
+                <div class="slid-first">
+                    <img src="{% static 'images/img2.png' %}" alt="Slide 1">
+
+                </div>
+                <div class="slid-first">
+                    <img src="{% static 'images/img3.png' %}" alt="Slide 1">
+
+                </div>
+                <div class="slid-first">
+                    <img src="{% static 'images/img4.png' %}" alt="Slide 1">
+
+                </div>
+            </div>
+            <div class="navigation-manual">
+                <label for="radio1" class="manual-btn"></label>
+                <label for="radio2" class="manual-btn"></label>
+                <label for="radio3" class="manual-btn"></label>
+                <label for="radio4" class="manual-btn"></label>
+            </div>
+        </div>
+
+        <div class="dummy-text">
+            <h2>Brain Tumor</h2>
+            <p class="brief">A brain tumor is a growth of cells in the brain or near it. Brain tumors can happen in the brain tissue. Brain tumors also can happen near the brain tissue. Nearby locations include nerves, the pituitary gland, the pineal gland, and the membranes that cover the surface of the brain.
+
+                Brain tumors can begin in the brain. These are called primary brain tumors. Sometimes, cancer spreads to the brain from other parts of the body. These tumors are secondary brain tumors, also called metastatic brain tumors.
+                
+                Many different types of primary brain tumors exist. Some brain tumors aren't cancerous. These are called noncancerous brain tumors or benign brain tumors. Noncancerous brain tumors may grow over time and press on the brain tissue. Other brain tumors are brain cancers, also called malignant brain tumors. Brain cancers may grow quickly. The cancer cells can invade and destroy the brain tissue.
+                
+                Brain tumors range in size from very small to very large.</p>
+            <p class="detail">Some brain tumors are found when they are very small because they cause symptoms that you notice right away. Other brain tumors grow very large before they're found. Some parts of the brain are less active than others. If a brain tumor starts in a part of the brain that's less active, it might not cause symptoms right away. The brain tumor size could become quite large before the tumor is detected.
+                
+                Brain tumor treatment options depend on the type of brain tumor you have, as well as its size and location. Common treatments include surgery and radiation therapy.
+                
+                </p>
+        </div>
+
+        <div class="tumor-container">
+            <div class="tumor-box">
+                <img src="{% static 'images/Glioblastoma .png'%}" alt="Glioblastoma">
+                <h3>Glioblastoma</h3>
+                <p class="brief">A type of cancer that occurs in the brain or spinal cord.</p>
+                <p class="detail">Glioblastoma is an aggressive type of cancer that can occur in the brain or spinal cord. Glioblastoma forms from cells called astrocytes that support nerve cells. It can cause headaches, nausea, drowsiness, and seizures.</p>
+            </div>
+            <div class="tumor-box">
+                <img src="{% static 'images/Medulloblastoma.png'%}" alt="Medulloblastoma">
+                <h3>Medulloblastoma</h3>
+                <p class="brief">A cancerous brain tumor that starts in the lower back part of the brain.</p>
+                <p class="detail">Medulloblastoma is a cancerous brain tumor that starts in the cerebellum or posterior fossa. It is the most common type of malignant brain tumor in children. Symptoms can include headache, nausea, and coordination problems.</p>
+            </div>
+            <div class="tumor-box">
+                <img src="{% static 'images/Acousticneuroma.png'%}" alt="Acoustic neuroma">
+                <h3>Acoustic neuroma</h3>
+                <p class="brief">A noncancerous tumor on the main nerve leading from the inner ear to the brain.</p>
+                <p class="detail">Acoustic neuroma is a noncancerous, slow-growing tumor that develops on the vestibulocochlear nerve leading from your inner ear to your brain. It can cause hearing loss, ringing in the ear, and unsteadiness.</p>
+            </div>
+        </div>
+
+
+        <div class="footer">
+            <div class="social-icons">
+              <a href=""><i class="fa-brands fa-facebook"></i></a>
+              <a href=""><i class="fa-brands fa-instagram"></i></a>
+              <a href=""><i class="fa-brands fa-twitter"></i></a>
+              <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+                <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+                <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+                <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+                <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+                <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+              
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const slides = document.querySelector('.slides');
+        const slideCount = document.querySelectorAll('.slid-first').length;
+        const manualBtns = document.querySelectorAll('.manual-btn');
+        let index = 0;
+
+        function showSlide(n) {
+            if (n >= slideCount) index = 0;
+            if (n < 0) index = slideCount - 1;
+            slides.style.transform = `translateX(-${index * 100}%)`;
+            manualBtns.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+        }
+
+        manualBtns.forEach((btn, i) => {
+            btn.addEventListener('click', () => showSlide(i));
+        });
+
+        // Auto-slide functionality (optional)
+        setInterval(() => {
+            index++;
+            showSlide(index);
+        }, 3000); // Change slide every 3 seconds
+    });
+    </script>
+</body>
+</html>

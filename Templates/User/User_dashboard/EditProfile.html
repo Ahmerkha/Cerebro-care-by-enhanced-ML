@@ -1,0 +1,401 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            font-family: math;
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .image-container img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            font-style: normal;
+            margin: 5px;
+            text-align: center;
+        }
+
+        .navigation-boxes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-box {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        h2 {
+            color: #6484d0;
+            font-size: 24px;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        input[type="text"], input[type="password"], input[type="email"], input[type="file"] {
+            width: 100%;
+            height: 53px;
+            background: #e5e5e5;
+            padding: 19px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            box-sizing: border-box;
+            margin-bottom: 19px;
+        }
+
+        .button-group {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px; /* Add space between the buttons */
+}
+
+.save{
+    margin-top: 20px;
+    background-color: #32c5d2 !important;
+    color: white;
+    font-size: medium;
+    border: none;
+    padding: 10px 70px; /* Smaller padding for smaller buttons */
+    border-radius: 8px; /* Smaller radius for compact look */
+    cursor: pointer;
+    width: auto; /* Allow buttons to size themselves based on content */
+}
+
+.cancel {
+    margin-top: 20px;
+   
+    color: white;
+    font-size: medium;
+    border: none;
+    padding: 10px 20px; /* Smaller padding for smaller buttons */
+    border-radius: 8px; /* Smaller radius for compact look */
+    cursor: pointer;
+    width: auto; 
+    background-color: red; /* Specific background for cancel button */
+}
+
+        .contact {
+            background-color: #f8f2f2;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: #6484d0;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .contact p {
+            font-size: 16px;
+            margin: 5px 0;
+        }
+
+        .social-media {
+            margin: 20px 0;
+        }
+
+        .social-media a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #333;
+            font-size: 24px;
+        }
+
+        .social-media .material-icons {
+            vertical-align: middle;
+        }
+        .footer {
+            background-color: #f8f2f2;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        .footer p {
+            text-wrap: nowrap;
+            margin: 10px 247px;
+            color: #333;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+
+        .material-icons {
+            font-size: 36px;
+            vertical-align: middle;
+        }
+
+        .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Slider Styles */
+        .Slider {
+            margin-top: 42px;
+            margin-left: 115px;
+            position: relative;
+            max-width: 80%;
+            overflow: hidden;
+            border-radius: 7px;
+            height: 400px;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slid-first {
+            min-width: 100%;
+            box-sizing: border-box;
+            height: 100%; /* Ensure the image container takes up full height */
+        }
+
+        .slid-first img {
+            width: 100%;
+            height: 100%; /* Make sure the image covers the container */
+            object-fit: cover; /* Ensure the image covers the container without distortion */
+            border-radius: 10px;
+        }
+
+        .navigation-manual {
+            position: absolute;
+            width: 100%;
+            bottom: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .manual-btn {
+            border: 2px solid #fff;
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            background: #333;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .manual-btn.active {
+            background: #fff;
+        }
+
+        .navigation-auto {
+            display: none;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .image-container {
+                padding: 15px;
+            }
+
+            h1{
+                font-size: 18px
+            }
+             h2 {
+                font-size: 20px;
+            }
+
+            input[type="text"], input[type="password"], input[type="email"], input[type="file"] {
+                height: 45px;
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .save, .cancel {
+                font-size: medium;
+                padding: 12px 40px;
+            }
+
+            .Slider {
+                margin-left: 0;
+                max-width: 100%;
+            }
+
+            .footer p {
+                margin: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1, h2 {
+                font-size: 18px;
+            }
+
+            .save, .cancel {
+                font-size: small;
+                padding: 10px 30px;
+            }
+
+            .footer p {
+                margin: 5px;
+            }
+        }
+        .message-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    text-align: center;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+        
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+            <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+            <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+            <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+            <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+            <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+
+        <div class="about">
+
+                <h2>Edit Profile</h2>
+                {% if messages %}
+                {% for message in messages %}
+                    <div class="message {% if message.tags %}message-{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                {% endif %}
+                
+                <form action="" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <label for="username">Username:</label>
+                    {{ form.username }}
+            
+                    <label for="email">Email:</label>
+                    {{ form.email }}
+            
+                    <label for="user_password">Password:</label>
+                    {{ form.user_password }}
+            
+                    <div class="button-group">
+                        <button type="submit" class="btn save">Save</button>
+                       
+                        
+                    
+                    
+                </form>
+                <form action="{% url 'user_delete_current' user.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn cancel" style="background-color: red; color: white;">Delete Profile</button>
+                </form>
+            </div> 
+        </div>
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+                <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+                <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>
+                 -->
+                 <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+                <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+                <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

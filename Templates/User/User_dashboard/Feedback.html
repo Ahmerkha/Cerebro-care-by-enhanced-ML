@@ -1,0 +1,315 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            font-family: math;
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .image-container img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            font-style: normal;
+            margin: 5px;
+            text-align: center;
+        }
+
+        .navigation-boxes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-box {
+            background-color: #f8f2f2;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .feedback-box {
+            background-color: #f8f2f2;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .feedback-box h2 {
+            color: #6484d0;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        .submit-btn {
+            background-color: #6484d0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #4a6bb7;
+        }
+
+        .rating {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .rating i {
+            color: #ccc;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .rating i.active {
+            color: #ffcc00;
+        }
+
+        .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background-color: #f8f2f2;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-family: math;
+        }
+
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        .footer p {
+            margin: 10px 10px;
+            color: #333;
+            text-wrap: nowrap;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+        .input-container input {
+    width: 100%;
+    height: 32px;
+    font-family: math;
+    margin-bottom: 9px;
+}
+        .textarea-container
+        {
+            width: 98%;
+        }
+        .success-message{
+            border-radius: 8px;
+            padding: 10px;
+    display: flex;
+    background-color: #ddffdd;
+    color: #4caf50;
+    /* border: 1px solid #4caf50; */ 
+    justify-content: center;
+    margin: 22px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+        
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+            <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+            <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+            <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+            <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+            <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+        
+        <div class="feedback-box">
+            <h2>Feedback</h2>
+            <div id="messageContainer"></div>  <!-- This will be populated with success/error messages -->
+
+            <form id="FeedbackForm" method="post">
+                {% csrf_token %}
+                <div class="input-container">
+                    <input id="input-name" type="text" name="user_name" placeholder="Name" value="{{ form.user_name.value|default_if_none:'' }}" required>
+                </div>
+                <div class="textarea-container">
+                    <textarea name="user_message" rows="4" placeholder="Message" required>{{ form.user_message.value|default_if_none:'' }}</textarea>
+                    {% if form.user_message.errors %}
+                        <div class="errors">{{ form.user_message.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Rating Input (Star Rating) -->
+                <h3>Rate Doctor:</h3>
+                <div class="rating" id="ratingStars">
+                    
+                    {% for star in "12345" %}
+                        <i class="fas fa-star" data-value="{{ star }}"></i>
+                    {% endfor %}
+                </div>
+                
+                <input type="hidden" name="rating" id="ratingValue" value="0">
+
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+    
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'home' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'user_upload_report' %}">Upload</a></div>
+                <div class="nav-box"><a href="{% url 'user_view_report' %}">Reports</a></div>
+                <!-- <div class="nav-box"><a href="{% url 'user_health_report' %}">Health</a></div>  -->
+                <div class="nav-box"><a href="{% url 'view_diet' %}">Diet</a></div> 
+                <div class="nav-box"><a href="{% url 'user_history_report' %}">History</a></div>
+                <div class="nav-box"><a href="{% url 'user_feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'user_complaints' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'user_edit_profile' %}">Edit Profile</a></div>
+                
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+    // JavaScript for star rating
+    document.addEventListener("DOMContentLoaded", function() {
+        const feedbackForm = document.getElementById("FeedbackForm");
+        const messageContainer = document.getElementById("messageContainer");
+        const ratingStars = document.querySelectorAll("#ratingStars i");
+        let ratingValue = document.getElementById("ratingValue");
+
+        ratingStars.forEach(star => {
+            star.addEventListener("click", function() {
+                let value = this.getAttribute("data-value");
+                ratingValue.value = value;
+
+                // Add 'active' class to the clicked star and previous stars
+                ratingStars.forEach(s => {
+                    if (s.getAttribute("data-value") <= value) {
+                        s.classList.add("active");
+                    } else {
+                        s.classList.remove("active");
+                    }
+                });
+            });
+        });
+
+        feedbackForm.addEventListener("submit", function(event) {
+            event.preventDefault();  // Prevent default form submission
+            
+            const formData = new FormData(feedbackForm);
+
+            fetch("{% url 'user_feedback' %}", {
+                method: "POST",
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',  // Let Django know this is an AJAX request
+                }
+            })
+            .then(response => response.json())  // Parse the JSON response
+            .then(data => {
+                if (data.success) {
+                    // Display success message
+                    messageContainer.innerHTML = `<div class="success-message">${data.message}</div>`;
+                    feedbackForm.reset();  // Optionally reset the form
+                } else {
+                    // Display error message
+                    messageContainer.innerHTML = `<div class="error-message">${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                // Display general error message
+                messageContainer.innerHTML = `<div class="error-message">An error occurred. Please try again.</div>`;
+            });
+        });
+    });
+    </script>
+</body>
+</html>

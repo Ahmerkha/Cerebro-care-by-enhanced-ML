@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Complaints and Reviews</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        h3 {
+            margin-top: 0;
+        }
+        .reviews-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .reviews-section li {
+            background: #f9f9f9;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .complaints-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .complaints-section li {
+            background: #e6f7ff;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome, {{ user.username }}</h1>
+        </div>
+
+        <div class="section reviews-section">
+            <h3>Your Reviews</h3>
+            {% if reviews %}
+                <ul>
+                    {% for review in reviews %}
+                    <li>{{ review.review }}</li>  <!-- Display each review text -->
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No reviews found.</p>
+            {% endif %}
+        </div>
+
+        </div>
+    </div>
+</body>
+</html>

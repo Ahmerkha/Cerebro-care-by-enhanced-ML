@@ -1,0 +1,327 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Edit Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+
+            font-family: math;
+            max-width: 800px;
+            margin: 36px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container {
+            background-color: #f8f2f2;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .image-container img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #6484d0;
+            font-size: 28px;
+            font-style: normal;
+            margin: 5px;
+            text-align: center;
+        }
+
+        .navigation-boxes {
+            display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+    
+    padding: 7px;
+    margin: 5px;
+    border-radius: 5px;
+        }
+
+        .nav-box {
+    background-color: #f8f2f2;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+                }
+        
+
+        .nav-box a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .profile-box {
+            background-color: #f8f2f2;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-box h2 {
+            color: #6484d0;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .profile-box form {
+            text-align: left;
+        }
+
+        .profile-box form label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .profile-box form input, .profile-box form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+
+        .Footerbottom {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .footer {
+            background-color: #f8f2f2;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-family: math;
+        }
+
+        .footer h1 {
+            color: #6484d0;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        .footer p {
+            margin: 10px 221;
+            color: #333;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #6484d0;
+        }
+
+        .material-icons {
+            font-size: 36px;
+            vertical-align: middle;
+        }
+        @media screen and (max-width: 480px) {
+             h1 {
+        font-size: 18px;
+             }
+        }
+        .profile-box form input, .profile-box form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .savebtn {
+            background-color: #6484d0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+        .btn-danger{
+            background-color: #6484d0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+        /* .profile-box form button:hover {
+            background-color: #4a6bb7;
+        } */
+
+        /* Success and error messages */
+
+        .error-message {
+            color: #dc3545;
+            background-color: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .message-success {
+            color: #28a745;
+            background-color: #d4edda;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+}
+.button-container {
+    display: flex; /* Use Flexbox for alignment */
+    justify-content: space-between; /* Space between buttons */
+    margin-top: 15px; /* Optional: Add some space above */
+}
+
+.button-container button {
+    margin-right: 10px; /* Add some space between buttons */
+}
+
+.btn-danger {
+    background-color: #dc3545; /* Change to a typical red for danger */
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Home Image">
+            <h1>CerebroCare: By Enhanced ML</h1>
+        </div>
+        <div class="navigation-boxes">
+            <div class="nav-box"><a href="{% url 'dochome' %}">Home</a></div>
+            <div class="nav-box"><a href="{% url 'viewreport' %}">View Reports</a></div>
+         
+            <div class="nav-box"><a href="{% url 'diet' %}">Diet</a></div>
+            <div class="nav-box"><a href="{% url 'feedback' %}">Feedback</a></div>
+            <div class="nav-box"><a href="{% url 'complaint' %}">Complain</a></div>
+            <div class="nav-box"><a href="{% url 'editprofile' %}">Edit Profile</a></div>
+            <div class="nav-box"><a href="{% url 'signup_page' %}">Logout</a></div>
+        </div>
+        <div class="profile-box">
+            <h2>Edit Profile</h2>
+            {% if messages %}
+            {% for message in messages %}
+                <div class="message {% if message.tags %}message-{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+            {% endif %}
+            <form id="editProfileForm" action="{% url 'editprofile' %}" method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+        
+                <label for="doctor_name">Name:</label>
+                <input type="text" id="doctor_name" name="doctor_name" value="{{ form.doctor_name.value }}" required>
+                
+                <label for="doctor_email">Email:</label>
+                <input type="email" id="doctor_email" name="doctor_email" value="{{ form.doctor_email.value }}" required>
+                
+                <label for="doctor_specialization">Specialization:</label>
+                <input type="text" id="doctor_specialization" name="doctor_specialization" value="{{ form.doctor_specialization.value }}" required>
+                
+                <label for="doctor_contactinfo">Contact:</label>
+                <input type="text" id="doctor_contactinfo" name="doctor_contactinfo" value="{{ form.doctor_contactinfo.value }}" required>
+                
+                <label for="doctor_researchPublications">Publications:</label>
+                <textarea id="doctor_researchPublications" name="doctor_researchPublications" required>{{ form.doctor_researchPublications.value }}</textarea>
+                
+                <div class="button-container">
+                    <button type="submit" class="savebtn">Save Changes</button>
+                    
+                
+            </form>
+            <form id="deleteProfileForm" method="POST" action="{% url 'doctor_delete_profile' doctor.id %}" 
+                          onsubmit="return confirm('Are you sure you want to delete your profile? This action cannot be undone.');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-danger">Delete Profile</button>
+                    </form>
+                </div>
+        </div>
+        
+        <div class="footer">
+            <div class="social-icons">
+                <a href=""><i class="fa-brands fa-facebook"></i></a>
+                <a href=""><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-twitter"></i></a>
+                <a href=""><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            <div class="Footerbottom">
+                <div class="nav-box"><a href="{% url 'dochome' %}">Home</a></div>
+                <div class="nav-box"><a href="{% url 'viewreport' %}">View Reports</a></div>
+           
+                <div class="nav-box"><a href="{% url 'diet' %}">Diet</a></div>
+                <div class="nav-box"><a href="{% url 'feedback' %}">Feedback</a></div>
+                <div class="nav-box"><a href="{% url 'complaint' %}">Complain</a></div>
+                <div class="nav-box"><a href="{% url 'editprofile' %}">Edit Profile</a></div>
+            </div> 
+            <p>© 2024 CerebroCare. All rights reserved.</p>
+        </div>
+        <!-- <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const editProfileForm = document.getElementById("editProfileForm");
+                const messageContainer = document.getElementById("messageContainer");
+        
+                editProfileForm.addEventListener("submit", function(event) {
+                    event.preventDefault();
+                    
+                    const formData = new FormData(editProfileForm);
+                    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        
+                    fetch("{% url 'editprofile' %}", {
+                        method: "POST",
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-CSRFToken': csrfToken
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            messageContainer.innerHTML = `<div class="success-message">${data.message}</div>`;
+                            editProfileForm.reset();
+                        } else {
+                            messageContainer.innerHTML = `<div class="error-message">${data.message}</div>`;
+                        }
+                    })
+                    .catch(error => {
+                        messageContainer.innerHTML = `<div class="error-message">Profile updated successfully!</div>`;
+                    });
+                });
+            });
+        </script> -->
+</body>
+</html>
